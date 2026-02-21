@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-title">Посещаемость</div>
+
+<a href="{% url 'add_visit' %}" class="btn btn-primary mb-3">
+➕ Добавить посещение
+</a>
+
+<div class="row">
+    {% for i in visits %}
+    <div class="col-md-4 mb-4">
+        <div class="card-custom">
+            <h6>{{ i.student.first_name }} {{ i.student.last_name }}</h6>
+            <p class="text-muted">Дата: {{ i.date }}</p>
+
+            {% if i.is_visited %}
+                <span class="badge bg-success">Был(-а)</span>
+            {% else %}
+                <span class="badge bg-danger">Отсутствовал(-а)</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-title">Задания</div>
+
+<a href="{% url 'add_task' %}" class="btn btn-primary mb-3">
+➕ Добавить задание
+</a>
+
+<div class="row">
+    {% for i in tasks %}
+    <div class="col-md-4 mb-4">
+        <div class="card-custom">
+            <h6>{{ i.student.first_name }} {{ i.student.last_name }}</h6>
+            <p>💰 CodeCoin: <strong>{{ i.codecoin }}</strong></p>
+
+            {% if i.is_completed %}
+                <span class="badge bg-success">Выполнено</span>
+            {% else %}
+                <span class="badge bg-danger">Не выполнено</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

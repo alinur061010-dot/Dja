@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title">🏆 Рейтинг студентов</h2>
+
+{% for s in students %}
+<div class="card-custom mb-3 d-flex justify-content-between align-items-center">
+    <div>
+        👨‍🎓 {{ s.first_name }} {{ s.last_name }}
+    </div>
+    <div>
+        💰 {{ s.total_coin|default:0 }} CodeCoin
+    </div>
+</div>
+{% empty %}
+<p>Студентов нет</p>
+{% endfor %}
+
+{% endblock %}

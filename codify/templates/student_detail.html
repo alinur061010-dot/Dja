@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title">👤 Профиль студента</h2>
+<div class="mb-3">
+    <a href="{% url 'add_task' %}" class="btn btn-warning btn-sm">+ CodeCoin</a>
+    <a href="{% url 'add_visit' %}" class="btn btn-info btn-sm">+ Посещение</a>
+</div>
+<div class="card-custom mb-4">
+    <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+    <p>📞 {{ student.phone_number }}</p>
+    <p>💰 Всего CodeCoin: <b>{{ total_codecoin }}</b></p>
+</div>
+
+<h4>📚 Задания</h4>
+{% for i in tasks %}
+<div class="card-custom mb-2">
+    CodeCoin: {{ i.codecoin }} |
+    {% if i.is_completed %}
+        ✅ Выполнено
+    {% else %}
+        ❌ Не выполнено
+    {% endif %}
+</div>
+{% empty %}
+<p>Нет заданий</p>
+{% endfor %}
+
+<h4 class="mt-4">📅 Посещаемость</h4>
+{% for v in visits %}
+<div class="card-custom mb-2">
+    {{ v.date }} -
+    {% if v.is_visited %}
+        ✅ Был
+    {% else %}
+        ❌ Отсутствовал
+    {% endif %}
+</div>
+{% empty %}
+<p>Нет посещений</p>
+{% endfor %}
+
+{% endblock %}
